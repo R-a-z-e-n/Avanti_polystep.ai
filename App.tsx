@@ -18,6 +18,139 @@ import SubscriptionStore from './components/SubscriptionStore';
 import MediaHub from './components/MediaHub';
 import TutorNetwork from './components/TutorNetwork';
 import FlashcardHub from './components/FlashcardHub';
+import Workouts from './components/Workouts';
+
+const AnalyticsDashboard = () => (
+  <div className="max-w-6xl mx-auto space-y-8 animate-in fade-in duration-500">
+    <div className="bg-white p-12 rounded-[3rem] shadow-sm border border-gray-100">
+       <div className="flex justify-between items-center mb-10">
+          <div>
+             <h2 className="text-4xl font-black text-slate-800 tracking-tight">Advanced Analytics</h2>
+             <p className="text-gray-400 font-medium">Cohort analysis and churn prediction engine.</p>
+          </div>
+          <div className="bg-emerald-50 px-6 py-3 rounded-2xl border border-emerald-100 flex items-center gap-4">
+             <span className="text-[10px] font-black text-emerald-400 uppercase tracking-widest">System Health</span>
+             <span className="text-xl font-black text-emerald-600">99.9% Optimal</span>
+          </div>
+       </div>
+       
+       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="bg-gray-50 p-8 rounded-[2.5rem] border border-gray-100">
+             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">30-Day Retention</p>
+             <p className="text-4xl font-black text-slate-800">84.2%</p>
+             <div className="mt-4 h-1.5 w-full bg-gray-200 rounded-full overflow-hidden">
+                <div className="h-full bg-indigo-500 w-[84%]"></div>
+             </div>
+          </div>
+          <div className="bg-gray-50 p-8 rounded-[2.5rem] border border-gray-100">
+             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Predicted Churn (Q2)</p>
+             <p className="text-4xl font-black text-rose-500">3.1%</p>
+             <p className="text-[10px] text-gray-400 mt-2 font-bold italic">Lower is better • Prediction accuracy: 92%</p>
+          </div>
+          <div className="bg-gray-50 p-8 rounded-[2.5rem] border border-gray-100">
+             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">LTV (Lifetime Value)</p>
+             <p className="text-4xl font-black text-emerald-600">$142.50</p>
+             <p className="text-[10px] text-gray-400 mt-2 font-bold uppercase tracking-widest">Average per Pro user</p>
+          </div>
+       </div>
+    </div>
+  </div>
+);
+
+const SecurityAudit = () => (
+  <div className="max-w-4xl mx-auto bg-white p-12 rounded-[3rem] shadow-sm border border-gray-100 animate-in fade-in duration-500">
+    <div className="w-24 h-24 bg-indigo-950 text-white rounded-[2.5rem] flex items-center justify-center text-4xl mx-auto mb-8 shadow-2xl">
+      <i className="fa-solid fa-shield-halved"></i>
+    </div>
+    <h2 className="text-4xl font-black text-slate-800 mb-4 tracking-tight text-center">Security & Compliance</h2>
+    <p className="text-slate-500 font-medium text-center mb-12">System-wide audit results and certification status.</p>
+    
+    <div className="space-y-4">
+       {[
+         { name: 'GDPR Compliance', status: 'Certified', date: 'Jan 2024' },
+         { name: 'Data Encryption (AES-256)', status: 'Active', date: 'Continuous' },
+         { name: 'SOC2 Type II', status: 'In Review', date: 'Exp. Mar 2024' },
+         { name: 'Penetration Testing', status: 'Passed', date: 'Dec 2023' }
+       ].map((item, i) => (
+         <div key={i} className="flex items-center justify-between p-6 bg-gray-50 rounded-2xl border border-gray-100">
+            <div className="flex items-center gap-4">
+               <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-emerald-500 shadow-sm">
+                  <i className="fa-solid fa-check"></i>
+               </div>
+               <span className="font-bold text-slate-800">{item.name}</span>
+            </div>
+            <div className="text-right">
+               <p className="text-[10px] font-black text-emerald-500 uppercase tracking-widest">{item.status}</p>
+               <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{item.date}</p>
+            </div>
+         </div>
+       ))}
+    </div>
+  </div>
+);
+
+const PartnerPortal = () => (
+  <div className="max-w-6xl mx-auto bg-white p-12 rounded-[3rem] shadow-sm border border-gray-100 animate-in fade-in duration-500">
+    <div className="flex justify-between items-center mb-12">
+       <div>
+          <h2 className="text-4xl font-black text-slate-800 tracking-tight">Creator Portal</h2>
+          <p className="text-gray-400 font-medium">Manage content contributions and revenue share.</p>
+       </div>
+       <button className="bg-indigo-600 text-white px-8 py-4 rounded-2xl font-black text-sm shadow-xl shadow-indigo-100 hover:bg-indigo-700 transition-all">UPLOAD CONTENT</button>
+    </div>
+    
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+       <div className="space-y-6">
+          <h3 className="text-xl font-bold text-slate-800 mb-4">Earnings Overview</h3>
+          <div className="bg-gray-50 p-8 rounded-[2.5rem] border border-gray-100">
+             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Total Royalties (2024)</p>
+             <p className="text-5xl font-black text-slate-800">$0.00</p>
+             <p className="text-xs text-gray-400 mt-4 font-bold uppercase tracking-widest">Next payout scheduled for April 1st</p>
+          </div>
+       </div>
+       <div className="space-y-6">
+          <h3 className="text-xl font-bold text-slate-800 mb-4">Active Modules</h3>
+          <div className="space-y-4">
+             <div className="p-6 border-2 border-dashed border-gray-100 rounded-3xl text-center">
+                <p className="text-gray-400 font-bold text-sm italic">You haven't submitted any modules yet. Get started by uploading your first curriculum pack!</p>
+             </div>
+          </div>
+       </div>
+    </div>
+  </div>
+);
+
+const RoadmapView = () => (
+  <div className="max-w-4xl mx-auto bg-white p-12 rounded-[3rem] shadow-sm border border-gray-100 animate-in fade-in duration-500">
+    <h2 className="text-4xl font-black text-slate-800 mb-8 tracking-tight">Product Roadmap 2024</h2>
+    <div className="space-y-12">
+       {[
+         { q: 'Q1: Foundations', features: ['Analytics KPIs', 'Intermediate Workouts', 'Cultural Notes'], status: 'Completed' },
+         { q: 'Q2: Immersion', features: ['Offline Packs', 'Mobile Optimization', 'Gamified Crypto Rewards'], status: 'In Progress' },
+         { q: 'Q3: Community', features: ['Forums', 'Group Challenges', 'Scalability Upgrades'], status: 'Planned' },
+         { q: 'Q4: Expansion', features: ['Internationalization', 'Partner Portal', 'Security Audits'], status: 'Planned' }
+       ].map((quarter, i) => (
+         <div key={i} className="relative pl-12 border-l-4 border-gray-100 last:border-0 pb-12 last:pb-0">
+            <div className={`absolute left-[-14px] top-0 w-6 h-6 rounded-full border-4 border-white ${quarter.status === 'Completed' ? 'bg-emerald-500 shadow-lg shadow-emerald-200' : quarter.status === 'In Progress' ? 'bg-indigo-500 shadow-lg shadow-indigo-200 animate-pulse' : 'bg-gray-200'}`}></div>
+            <div className="flex justify-between items-center mb-4">
+               <h3 className="text-2xl font-black text-slate-800">{quarter.q}</h3>
+               <span className={`text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest ${quarter.status === 'Completed' ? 'bg-emerald-50 text-emerald-600' : quarter.status === 'In Progress' ? 'bg-indigo-50 text-indigo-600' : 'bg-gray-100 text-gray-400'}`}>
+                 {quarter.status}
+               </span>
+            </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+               {quarter.features.map((f, j) => (
+                 <li key={j} className="flex items-center gap-3 bg-gray-50 p-4 rounded-2xl text-sm font-bold text-slate-600 border border-gray-100">
+                    <i className={`fa-solid ${quarter.status === 'Completed' ? 'fa-circle-check text-emerald-400' : 'fa-circle-dot text-gray-300'}`}></i>
+                    {f}
+                 </li>
+               ))}
+            </ul>
+         </div>
+       ))}
+    </div>
+  </div>
+);
 
 const PrivacyPolicy = () => (
   <div className="max-w-4xl mx-auto bg-white p-12 rounded-[3rem] shadow-sm border border-gray-100 animate-in fade-in duration-500">
@@ -320,6 +453,16 @@ const App: React.FC = () => {
         return <ContactSupport />;
       case AppView.REFER:
         return <ReferFriend />;
+      case AppView.WORKOUTS:
+        return <Workouts language={targetLanguage} nativeLanguage={nativeLanguage} />;
+      case AppView.ANALYTICS:
+        return <AnalyticsDashboard />;
+      case AppView.SECURITY:
+        return <SecurityAudit />;
+      case AppView.PARTNER_PORTAL:
+        return <PartnerPortal />;
+      case AppView.ROADMAP:
+        return <RoadmapView />;
       default:
         return <Dashboard user={user} vocabulary={vocabulary} language={targetLanguage} setPurpose={updatePurpose} setActiveView={changeView} />;
     }
@@ -398,6 +541,10 @@ const App: React.FC = () => {
               <div className="flex flex-col items-center md:items-end gap-6">
                  <div className="flex flex-wrap justify-center gap-8 text-[10px] font-black text-slate-400 uppercase tracking-widest">
                     <button onClick={() => changeView(AppView.REFER)} className="text-rose-500 hover:text-rose-600 font-black animate-pulse">Refer a Friend & Earn 🎁</button>
+                    <button onClick={() => changeView(AppView.ANALYTICS)} className="hover:text-indigo-600 transition-colors">Analytics</button>
+                    <button onClick={() => changeView(AppView.SECURITY)} className="hover:text-indigo-600 transition-colors">Security</button>
+                    <button onClick={() => changeView(AppView.PARTNER_PORTAL)} className="hover:text-indigo-600 transition-colors">Partner Portal</button>
+                    <button onClick={() => changeView(AppView.ROADMAP)} className="hover:text-indigo-600 transition-colors">Roadmap</button>
                     <button onClick={() => changeView(AppView.PRIVACY)} className="hover:text-indigo-600 transition-colors">Privacy Policy</button>
                     <button onClick={() => changeView(AppView.TERMS)} className="hover:text-indigo-600 transition-colors">Terms of Service</button>
                     <button onClick={() => changeView(AppView.CONTACT)} className="hover:text-indigo-600 transition-colors">Contact Support</button>

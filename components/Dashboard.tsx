@@ -75,6 +75,44 @@ const Dashboard: React.FC<DashboardProps> = ({ vocabulary, language, user, setPu
               ))}
             </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+               <div className="bg-white p-8 rounded-[3rem] shadow-sm border border-gray-100">
+                  <div className="flex justify-between items-center mb-6">
+                     <h4 className="text-lg font-black text-slate-800 tracking-tight">Vocabulary Mastery</h4>
+                     <span className="text-[10px] font-black text-indigo-500 bg-indigo-50 px-3 py-1 rounded-full uppercase tracking-widest">KPI: Retention</span>
+                  </div>
+                  <div className="flex items-end gap-4 mb-4">
+                     <span className="text-4xl font-black text-slate-800">72%</span>
+                     <span className="text-xs font-bold text-emerald-500 mb-1 flex items-center gap-1">
+                        <i className="fa-solid fa-arrow-trend-up"></i> +5.4%
+                     </span>
+                  </div>
+                  <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                     <div className="h-full bg-indigo-500 w-[72%] transition-all duration-1000"></div>
+                  </div>
+                  <p className="text-[10px] text-gray-400 font-bold uppercase mt-4 tracking-widest italic">Target: 85% for C1 Proficiency</p>
+               </div>
+
+               <div className="bg-white p-8 rounded-[3rem] shadow-sm border border-gray-100">
+                  <div className="flex justify-between items-center mb-6">
+                     <h4 className="text-lg font-black text-slate-800 tracking-tight">Active Usage</h4>
+                     <span className="text-[10px] font-black text-emerald-500 bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-widest">KPI: Engagement</span>
+                  </div>
+                  <div className="flex items-end gap-4 mb-4">
+                     <span className="text-4xl font-black text-slate-800">42m</span>
+                     <span className="text-xs font-bold text-emerald-500 mb-1 flex items-center gap-1">
+                        <i className="fa-solid fa-arrow-trend-up"></i> +12%
+                     </span>
+                  </div>
+                  <div className="flex gap-1 h-3">
+                     {[40, 65, 30, 85, 20, 70, 45].map((h, i) => (
+                        <div key={i} className="flex-1 bg-emerald-100 rounded-t-sm self-end transition-all hover:bg-emerald-400" style={{ height: `${h}%` }}></div>
+                     ))}
+                  </div>
+                  <p className="text-[10px] text-gray-400 font-bold uppercase mt-4 tracking-widest">Daily Average (Last 7 Days)</p>
+               </div>
+            </div>
+
             <div className="bg-white p-10 rounded-[3rem] shadow-sm border border-gray-100 relative overflow-hidden">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
                 <div>

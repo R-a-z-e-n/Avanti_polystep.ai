@@ -56,6 +56,20 @@ const CulturalLayer: React.FC<CulturalLayerProps> = ({ language, isPro }) => {
       type: 'warning',
       icon: 'fa-triangle-exclamation',
       color: 'bg-rose-100 text-rose-600'
+    },
+    {
+      id: 'idioms',
+      title: 'Common Idioms',
+      content: 'Master the colorful expressions that native speakers use daily.',
+      detail: 'Idioms are phrases where the meaning cannot be deduced from individual words. They add flavor and authenticity to your speech. In English, we say "break a leg", but in other languages, the equivalent might be totally different.',
+      examples: [
+        'Spanish: "Estar en las nubes" (To be in the clouds/daydreaming)',
+        'French: "Avoir le cafard" (To have the cockroach/be depressed)',
+        'German: "Tomaten auf den Augen haben" (To have tomatoes on your eyes/be oblivious)'
+      ],
+      type: 'idiom',
+      icon: 'fa-face-grin-tears',
+      color: 'bg-emerald-100 text-emerald-600'
     }
   ];
 

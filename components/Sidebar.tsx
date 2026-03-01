@@ -27,6 +27,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     { view: AppView.MEDIA, icon: 'fa-play-circle', label: 'Media Hub', group: 'Resources' },
     { view: AppView.TUTORS, icon: 'fa-chalkboard-user', label: 'Tutor Network', group: 'Resources' },
     { view: AppView.FLASHCARDS, icon: 'fa-clone', label: 'Neural Cards', group: 'Resources' },
+    { view: AppView.WORKOUTS, icon: 'fa-dumbbell', label: 'Workouts', group: 'Resources' },
 
     { view: AppView.READING, icon: 'fa-book-open', label: 'Reading', group: 'Skillsets' },
     { view: AppView.WRITING, icon: 'fa-pen-nib', label: 'Writing', group: 'Skillsets' },

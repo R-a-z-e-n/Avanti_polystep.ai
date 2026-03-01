@@ -25,7 +25,7 @@ const OfflineMode: React.FC<OfflineModeProps> = ({ enabled, setEnabled, language
                </div>
                <div>
                   <h3 className="text-xl font-bold text-slate-800">Master Offline Access</h3>
-                  <p className="text-sm text-gray-400 font-medium">Learn even when you're disconnected.</p>
+                  <p className="text-sm text-gray-400 font-medium">Learn even when you're disconnected. Mobile optimized packs available.</p>
                </div>
             </div>
             <button 

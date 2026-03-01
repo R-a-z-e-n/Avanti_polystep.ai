@@ -9,6 +9,17 @@ interface StoreProps {
 }
 
 const SubscriptionStore: React.FC<StoreProps> = ({ user, onPurchase, onTierPurchase }) => {
+  const [currency, setCurrency] = React.useState<'USD' | 'EUR' | 'GBP'>('USD');
+  
+  const currencySymbols = { USD: '$', EUR: '€', GBP: '£' };
+  const exchangeRates = { USD: 1, EUR: 0.92, GBP: 0.79 };
+
+  const formatPrice = (usdPrice: string) => {
+    const numeric = parseFloat(usdPrice.replace('$', ''));
+    const converted = (numeric * exchangeRates[currency]).toFixed(2);
+    return `${currencySymbols[currency]}${converted}`;
+  };
+
   const tokenPacks = [
     { name: 'Starter Sack', amount: 100, price: '$4.99', icon: 'fa-bag-shopping', color: 'bg-indigo-500' },
     { name: 'Language Chest', amount: 500, price: '$19.99', icon: 'fa-box-open', color: 'bg-amber-500', popular: true },
@@ -18,6 +29,17 @@ const SubscriptionStore: React.FC<StoreProps> = ({ user, onPurchase, onTierPurch
   return (
     <div className="space-y-16 animate-in fade-in duration-500 pb-20">
       <div className="text-center max-w-2xl mx-auto">
+        <div className="flex justify-center gap-4 mb-8">
+           {(['USD', 'EUR', 'GBP'] as const).map(c => (
+             <button 
+              key={c}
+              onClick={() => setCurrency(c)}
+              className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${currency === c ? 'bg-indigo-600 text-white shadow-lg' : 'bg-gray-100 text-gray-400 hover:bg-gray-200'}`}
+             >
+               {c}
+             </button>
+           ))}
+        </div>
         <h2 className="text-5xl font-black text-slate-800 tracking-tight mb-4">The Path to Fluency</h2>
         <p className="text-gray-500 text-lg">Choose the investment level that matches your ambition.</p>
       </div>
@@ -91,7 +113,7 @@ const SubscriptionStore: React.FC<StoreProps> = ({ user, onPurchase, onTierPurch
             </ul>
           </div>
           <div className="text-center mb-6">
-             <span className="text-3xl font-black tracking-tight">$12.99</span>
+             <span className="text-3xl font-black tracking-tight">{formatPrice('$12.99')}</span>
              <span className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-2">/ month</span>
           </div>
           <button 
@@ -128,7 +150,7 @@ const SubscriptionStore: React.FC<StoreProps> = ({ user, onPurchase, onTierPurch
                     onClick={() => onPurchase(pack.amount)}
                     className="w-full bg-white border border-gray-200 py-3 rounded-2xl font-bold text-xs uppercase tracking-widest text-slate-600 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all shadow-sm"
                   >
-                    Buy for {pack.price}
+                    Buy for {formatPrice(pack.price)}
                   </button>
                </div>
             ))}
